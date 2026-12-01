@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="theme-color" content="#05061a" />
   <meta charset="UTF-8" />
   <!-- ============ Privacy-aware tracking loader (GA4 / Meta Pixel / TikTok Pixel) ============
        Kept at the very front of <head> on every page. Checks navigator.globalPrivacyControl
@@ -223,6 +224,51 @@
 
   <!-- ============ NAV ============ -->
   <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-midnight/85 backdrop-blur-md border-b border-white/10">
+    <!-- ===== WEATHER CLOSURE BANNER (Mon 11/30, 2026) — hides itself after Mon 11/30 11:59 PM PT; safe to delete after ===== -->
+    <div id="closed-banner" style="display:none" role="alert">
+      <a href="/manage-tickets" class="closed-banner__link">
+        <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
+        <span class="closed-banner__text">
+          <span class="closed-banner__long"><strong>Closed tonight, Mon 11/30:</strong> the venue is still wet from last night's rain and more rain is forecast. Ticket holders get a Rain Check. Check your email or pick a new night.</span>
+          <span class="closed-banner__short"><strong>Closed tonight (Mon 11/30)</strong> · Rain Check: pick a new night →</span>
+        </span>
+        <span class="closed-banner__cta">Reschedule →</span>
+      </a>
+      <button type="button" class="closed-banner__close" aria-label="Close announcement">×</button>
+    </div>
+    <style>
+      #closed-banner { position: relative; background: #d92d20; border-top: 4px solid #05061a; border-bottom: 2px solid #7a1009; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      .closed-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 48px 12px 16px; color:#fff; text-decoration:none; font-size:16px; line-height:1.35; text-align:center; }
+      .closed-banner__text strong { font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
+      .closed-banner__icon { font-size:20px; }
+      .closed-banner__short { display:none; }
+      .closed-banner__cta { flex-shrink:0; background:#fff; color:#d92d20; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
+      .closed-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.8); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
+      .closed-banner__close:hover { color:#fff; }
+      @media (max-width:720px) {
+        .closed-banner__link { font-size:13px; padding:8px 38px 8px 10px; }
+        .closed-banner__long, .closed-banner__cta { display:none; }
+        .closed-banner__short { display:inline; }
+      }
+    </style>
+    <script>
+      (function () {
+        var END = Date.parse('2026-12-01T07:59:59Z'); // Mon 11/30 11:59 PM PT
+        var b = document.getElementById('closed-banner');
+        if (!b || Date.now() > END) return;
+        try { if (sessionStorage.getItem('closedBannerClosed') === '1') return; } catch (e) {}
+        b.style.display = 'block';
+        function pad() { document.body.style.paddingTop = (b.style.display === 'none') ? '' : b.offsetHeight + 'px'; }
+        document.addEventListener('DOMContentLoaded', pad);
+        window.addEventListener('resize', pad);
+        b.querySelector('.closed-banner__close').addEventListener('click', function () {
+          b.style.display = 'none'; pad();
+          try { sessionStorage.setItem('closedBannerClosed', '1'); } catch (e) {}
+        });
+      })();
+    </script>
+    <!-- ===== END WEATHER CLOSURE BANNER ===== -->
+
     <nav class="max-w-7xl 2xl:max-w-[1600px] mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 py-3">
       <a href="/" class="relative inline-block justify-self-start" aria-label="Harbor Glow home">
         <img src="images/logo.webp" alt="Harbor Glow by Glow Works" class="logo-mark h-12 sm:h-16 w-auto" />
