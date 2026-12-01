@@ -335,13 +335,13 @@
         if (h) t.style.paddingTop = (parseFloat(getComputedStyle(t).paddingTop) + h) + 'px';
       };
     </script>
-    <!-- ===== WEATHER CLOSURE BANNER (Mon 11/30, 2026) — hides itself after Mon 11/30 11:59 PM PT; safe to delete after ===== -->
+    <!-- ===== WEATHER CLOSURE BANNER (Tue 12/1, 2026) — hides itself after Tue 12/1 11:59 PM PT; safe to delete after ===== -->
     <div id="closed-banner" style="display:none" role="alert">
       <a href="/manage-tickets" class="closed-banner__link">
         <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
         <span class="closed-banner__text">
-          <span class="closed-banner__long"><strong>Closed tonight, Mon 11/30:</strong> the venue is still wet from last night's rain and more rain is forecast. Ticket holders get a Rain Check. Check your email or pick a new night.</span>
-          <span class="closed-banner__short"><strong>Closed tonight (Mon 11/30)</strong> · Rain Check: pick a new night →</span>
+          <span class="closed-banner__long"><strong>Closed today, Tue 12/1:</strong> heavy rain and a city storm emergency. Ticket holders get a Rain Check. Check your email or pick a new night.</span>
+          <span class="closed-banner__short"><strong>Closed today (Tue 12/1)</strong> · Rain Check: pick a new night →</span>
         </span>
         <span class="closed-banner__cta">Reschedule →</span>
       </a>
@@ -364,17 +364,17 @@
     </style>
     <script>
       (function () {
-        var END = Date.parse('2026-12-01T07:59:59Z'); // Mon 11/30 11:59 PM PT
+        var END = Date.parse('2026-12-02T07:59:59Z'); // Tue 12/1 11:59 PM PT
         var b = document.getElementById('closed-banner');
         if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('closedBannerClosed') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('closedBanner1201') === '1') return; } catch (e) {}
         b.style.display = 'block';
         function pad() { window.hgBannerPad && window.hgBannerPad(); }
         document.addEventListener('DOMContentLoaded', pad);
         window.addEventListener('resize', pad);
         b.querySelector('.closed-banner__close').addEventListener('click', function () {
           b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('closedBannerClosed', '1'); } catch (e) {}
+          try { sessionStorage.setItem('closedBanner1201', '1'); } catch (e) {}
         });
       })();
     </script>
