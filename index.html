@@ -335,25 +335,25 @@
         if (h) t.style.paddingTop = (parseFloat(getComputedStyle(t).paddingTop) + h) + 'px';
       };
     </script>
-    <!-- ===== WEATHER CLOSURE BANNER (Tue 12/1, 2026) — hides itself after Tue 12/1 11:59 PM PT; safe to delete after ===== -->
-    <div id="closed-banner" style="display:none" role="alert">
-      <a href="/manage-tickets" class="closed-banner__link">
-        <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
+    <!-- ===== OPEN TONIGHT BANNER (Thu 12/3, 2026) — hides itself after Thu 12/3 11:59 PM PT; safe to delete after ===== -->
+    <div id="closed-banner" style="display:none" role="status">
+      <a href="https://harborglownights.ticketing.tscheckout.com/" class="closed-banner__link">
+        <span class="closed-banner__icon" aria-hidden="true">✨</span>
         <span class="closed-banner__text">
-          <span class="closed-banner__long"><strong>Closed today, Tue 12/1:</strong> heavy rain and a city storm emergency. Ticket holders get a Rain Check. Check your email or pick a new night.</span>
-          <span class="closed-banner__short"><strong>Closed today (Tue 12/1)</strong> · Rain Check: pick a new night →</span>
+          <span class="closed-banner__long"><strong>We're open tonight, Thu 12/3:</strong> 5:30–9:30 PM. The rain has cleared. Bundle up, it's chilly by the water!</span>
+          <span class="closed-banner__short"><strong>Open tonight (Thu 12/3)</strong> · 5:30–9:30 PM →</span>
         </span>
-        <span class="closed-banner__cta">Reschedule →</span>
+        <span class="closed-banner__cta">Get Tickets →</span>
       </a>
       <button type="button" class="closed-banner__close" aria-label="Close announcement">×</button>
     </div>
     <style>
-      #closed-banner { position: relative; background: #d92d20; border-top: 4px solid #05061a; border-bottom: 2px solid #7a1009; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      #closed-banner { position: relative; background: linear-gradient(90deg,#1a0b3d 0%,#2a1060 50%,#1a0b3d 100%); border-top: 4px solid #05061a; border-bottom: 2px solid #f5c542; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
       .closed-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 48px 12px 16px; color:#fff; text-decoration:none; font-size:16px; line-height:1.35; text-align:center; }
-      .closed-banner__text strong { font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
+      .closed-banner__text strong { font-weight:800; color:#f5c542; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
       .closed-banner__icon { font-size:20px; }
       .closed-banner__short { display:none; }
-      .closed-banner__cta { flex-shrink:0; background:#fff; color:#d92d20; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
+      .closed-banner__cta { flex-shrink:0; background:#f5c542; color:#1a0b3d; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
       .closed-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.8); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
       .closed-banner__close:hover { color:#fff; }
       @media (max-width:720px) {
@@ -364,17 +364,17 @@
     </style>
     <script>
       (function () {
-        var END = Date.parse('2026-12-02T07:59:59Z'); // Tue 12/1 11:59 PM PT
+        var END = Date.parse('2026-12-04T07:59:59Z'); // Thu 12/3 11:59 PM PT
         var b = document.getElementById('closed-banner');
         if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('closedBanner1201') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('openBanner1203') === '1') return; } catch (e) {}
         b.style.display = 'block';
         function pad() { window.hgBannerPad && window.hgBannerPad(); }
         document.addEventListener('DOMContentLoaded', pad);
         window.addEventListener('resize', pad);
         b.querySelector('.closed-banner__close').addEventListener('click', function () {
           b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('closedBanner1201', '1'); } catch (e) {}
+          try { sessionStorage.setItem('openBanner1203', '1'); } catch (e) {}
         });
       })();
     </script>
