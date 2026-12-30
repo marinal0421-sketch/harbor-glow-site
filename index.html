@@ -164,8 +164,8 @@
       },
       "image": [
         "https://harborglownights.com/images/og-image.jpg",
-        "https://harborglownights.com/images/trees.jpg",
-        "https://harborglownights.com/images/ice_gate.jpg"
+        "https://harborglownights.com/images/real/hero-christmas-wonderland.webp",
+        "https://harborglownights.com/images/real/teaser-ocean.webp"
       ],
       "organizer": {
         "@id": "https://harborglownights.com/#org"
@@ -296,7 +296,7 @@
       background:
         linear-gradient(180deg, rgba(5,6,26,0.82) 0%, rgba(5,6,26,0.92) 55%, rgba(5,6,26,0.98) 100%),
         radial-gradient(ellipse 70% 50% at 50% 100%, rgba(245,197,66,0.10), transparent 60%),
-        url('images/whale.webp');
+        url('images/real/deep-sea-whale.webp');
       background-size: cover;
       background-position: center 40%;
       background-attachment: fixed;
@@ -335,25 +335,25 @@
         if (h) t.style.paddingTop = (parseFloat(getComputedStyle(t).paddingTop) + h) + 'px';
       };
     </script>
-    <!-- ===== OPEN TONIGHT BANNER (Thu 12/3, 2026) — hides itself after Thu 12/3 11:59 PM PT; safe to delete after ===== -->
-    <div id="closed-banner" style="display:none" role="status">
-      <a href="https://harborglownights.ticketing.tscheckout.com/" class="closed-banner__link">
-        <span class="closed-banner__icon" aria-hidden="true">✨</span>
+    <!-- ===== WEATHER CLOSURE BANNER (Wed 12/30, 2026) — hides itself after Wed 12/30 11:59 PM PT; safe to delete after ===== -->
+    <div id="closed-banner" style="display:none" role="alert">
+      <a href="/manage-tickets" class="closed-banner__link">
+        <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
         <span class="closed-banner__text">
-          <span class="closed-banner__long"><strong>We're open tonight, Thu 12/3:</strong> 5:30–9:30 PM. The rain has cleared. Bundle up, it's chilly by the water!</span>
-          <span class="closed-banner__short"><strong>Open tonight (Thu 12/3)</strong> · 5:30–9:30 PM →</span>
+          <span class="closed-banner__long"><strong>Closed today, Wed 12/30, due to rain.</strong> Tickets for tonight are protected with a Rain Check. Check your email or pick a new night.</span>
+          <span class="closed-banner__short"><strong>Closed today (Wed 12/30)</strong> · Rain Check: pick a new night →</span>
         </span>
-        <span class="closed-banner__cta">Get Tickets →</span>
+        <span class="closed-banner__cta">Reschedule →</span>
       </a>
       <button type="button" class="closed-banner__close" aria-label="Close announcement">×</button>
     </div>
     <style>
-      #closed-banner { position: relative; background: linear-gradient(90deg,#1a0b3d 0%,#2a1060 50%,#1a0b3d 100%); border-top: 4px solid #05061a; border-bottom: 2px solid #f5c542; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      #closed-banner { position: relative; background: #d92d20; border-top: 4px solid #05061a; border-bottom: 2px solid #7a1009; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
       .closed-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 48px 12px 16px; color:#fff; text-decoration:none; font-size:16px; line-height:1.35; text-align:center; }
-      .closed-banner__text strong { font-weight:800; color:#f5c542; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
+      .closed-banner__text strong { font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
       .closed-banner__icon { font-size:20px; }
       .closed-banner__short { display:none; }
-      .closed-banner__cta { flex-shrink:0; background:#f5c542; color:#1a0b3d; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
+      .closed-banner__cta { flex-shrink:0; background:#fff; color:#d92d20; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
       .closed-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.8); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
       .closed-banner__close:hover { color:#fff; }
       @media (max-width:720px) {
@@ -364,114 +364,21 @@
     </style>
     <script>
       (function () {
-        var END = Date.parse('2026-12-04T07:59:59Z'); // Thu 12/3 11:59 PM PT
+        var END = Date.parse('2026-12-31T07:59:59Z'); // Wed 12/30 11:59 PM PT
         var b = document.getElementById('closed-banner');
         if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('openBanner1203') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('closedBanner1230') === '1') return; } catch (e) {}
         b.style.display = 'block';
         function pad() { window.hgBannerPad && window.hgBannerPad(); }
         document.addEventListener('DOMContentLoaded', pad);
         window.addEventListener('resize', pad);
         b.querySelector('.closed-banner__close').addEventListener('click', function () {
           b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('openBanner1203', '1'); } catch (e) {}
+          try { sessionStorage.setItem('closedBanner1230', '1'); } catch (e) {}
         });
       })();
     </script>
     <!-- ===== END WEATHER CLOSURE BANNER ===== -->
-    <!-- ===== FREE DINO RIDE BANNER (Nov 23–24, 2026) — hides itself after Tue 11/24 9:30 PM PT; safe to delete after ===== -->
-    <div id="dino-banner" style="display:none">
-      <a href="https://harborglownights.ticketing.tscheckout.com/" class="dino-banner__link">
-        <span class="dino-banner__emoji" aria-hidden="true">🦕</span>
-        <span class="dino-banner__text">
-          <strong>Thanksgiving Break Treat:</strong>
-          <span class="dino-banner__long">Free Dino Ride for kids 3+ with paid admission. Pick up your token at the gate, Mon 11/23 &amp; Tue 11/24 · 5:30–9:30 PM</span>
-          <span class="dino-banner__short">Free Dino Ride, kids 3+ · token at the gate</span>
-        </span>
-        <span class="dino-banner__cta">Get Tickets →</span>
-      </a>
-      <button type="button" class="dino-banner__close" aria-label="Close announcement">×</button>
-    </div>
-    <style>
-      #dino-banner { position: relative; background: linear-gradient(90deg,#1a0b3d 0%,#2a1060 50%,#1a0b3d 100%); border-bottom: 1px solid rgba(245,197,66,.35); }
-      .dino-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 48px 12px 16px; color:#fff; text-decoration:none; font-size:16px; line-height:1.35; text-align:center; }
-      .dino-banner__emoji { font-size:20px; }
-      .dino-banner__text strong { color:#f5c542; font-weight:700; }
-      .dino-banner__short { display:none; }
-      .dino-banner__cta { flex-shrink:0; background:#f5c542; color:#1a0b3d; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
-      .dino-banner__link:hover .dino-banner__cta { background:#ffd866; }
-      .dino-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.7); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
-      .dino-banner__close:hover { color:#fff; }
-      @media (max-width:720px) {
-        .dino-banner__link { font-size:13px; gap:8px; padding:8px 38px 8px 10px; }
-        .dino-banner__long { display:none; }
-        .dino-banner__short { display:inline; }
-        .dino-banner__cta { font-size:12px; padding:4px 10px; }
-      }
-    </style>
-    <script>
-      (function () {
-        var END = Date.parse('2026-11-25T05:30:00Z'); // Tue 11/24 9:30 PM PT
-        var b = document.getElementById('dino-banner');
-        if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('dinoBannerClosed') === '1') return; } catch (e) {}
-        b.style.display = 'block';
-        // Push the hero down by the banner's height so the banner never covers it
-        function pad() { window.hgBannerPad && window.hgBannerPad(); }
-        document.addEventListener('DOMContentLoaded', pad);
-        window.addEventListener('resize', pad);
-        b.querySelector('.dino-banner__close').addEventListener('click', function () {
-          b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('dinoBannerClosed', '1'); } catch (e) {}
-        });
-      })();
-    </script>
-    <!-- ===== END FREE DINO RIDE BANNER ===== -->
-    <!-- ===== BLACK FRIDAY SALE BANNER (Tue 11/24 – Mon 11/30, 2026) — hides itself after Mon 11/30 11:59 PM PT; safe to delete after ===== -->
-    <div id="bf-banner" style="display:none">
-      <a href="https://harborglownights.ticketing.tscheckout.com/" class="bf-banner__link">
-        <span class="bf-banner__text">
-          <span class="bf-banner__long"><strong>Black Friday Sale:</strong> 20% off everything with code <span class="bf-banner__code">BFGLOWNIGHTS</span> · Ends Mon 11/30</span>
-          <span class="bf-banner__short">20% off with code <span class="bf-banner__code">BFGLOWNIGHTS</span> · Ends 11/30 →</span>
-        </span>
-        <span class="bf-banner__cta">Get Tickets →</span>
-      </a>
-      <button type="button" class="bf-banner__close" aria-label="Close announcement">×</button>
-    </div>
-    <style>
-      #bf-banner { position: relative; background: linear-gradient(90deg,#f5c542 0%,#ffe08a 50%,#f5c542 100%); border-bottom: 1px solid rgba(5,6,26,.25); }
-      .bf-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:9px 48px 9px 16px; color:#05061a; text-decoration:none; font-size:15px; line-height:1.35; text-align:center; }
-      .bf-banner__text strong { font-weight:800; }
-      .bf-banner__code { font-weight:800; letter-spacing:.04em; white-space:nowrap; }
-      .bf-banner__short { display:none; white-space:nowrap; }
-      .bf-banner__cta { flex-shrink:0; background:#05061a; color:#f5c542; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
-      .bf-banner__link:hover .bf-banner__cta { background:#1b0b3f; }
-      .bf-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(5,6,26,.65); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
-      .bf-banner__close:hover { color:#05061a; }
-      @media (max-width:720px) {
-        .bf-banner__link { font-size:13px; padding:8px 38px 8px 10px; }
-        .bf-banner__long, .bf-banner__cta { display:none; }
-        .bf-banner__short { display:inline; }
-      }
-    </style>
-    <script>
-      (function () {
-        var START = Date.parse('2026-11-24T08:00:00Z'); // Tue 11/24 12:00 AM PT
-        var END = Date.parse('2026-12-01T07:59:59Z');   // Mon 11/30 11:59 PM PT
-        var b = document.getElementById('bf-banner');
-        var now = Date.now();
-        if (!b || now < START || now > END) return;
-        try { if (sessionStorage.getItem('bfBannerClosed') === '1') return; } catch (e) {}
-        b.style.display = 'block';
-        document.addEventListener('DOMContentLoaded', function () { window.hgBannerPad && window.hgBannerPad(); });
-        window.addEventListener('resize', function () { window.hgBannerPad && window.hgBannerPad(); });
-        b.querySelector('.bf-banner__close').addEventListener('click', function () {
-          b.style.display = 'none'; window.hgBannerPad && window.hgBannerPad();
-          try { sessionStorage.setItem('bfBannerClosed', '1'); } catch (e) {}
-        });
-      })();
-    </script>
-    <!-- ===== END BLACK FRIDAY SALE BANNER ===== -->
     <nav class="max-w-7xl 2xl:max-w-[1600px] mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 py-3 sm:py-4">
       <a href="#top" class="relative inline-block justify-self-start" aria-label="Harbor Glow home">
         <img src="images/logo.webp" alt="Harbor Glow by Glow Works" class="logo-mark h-12 sm:h-16 w-auto" />
@@ -560,29 +467,6 @@
           Explore the Experience
         </a>
       </div>
-
-      <div id="countdown" class="mt-14 inline-flex items-center gap-4 sm:gap-8" aria-label="Countdown to opening night">
-        <div class="text-center">
-          <div id="cd-days" class="text-2xl sm:text-4xl font-display font-bold text-gold glow-text tabular-nums">--</div>
-          <div class="text-[10px] uppercase tracking-widest text-white/55 mt-1">Days</div>
-        </div>
-        <span class="text-white/30 text-2xl">:</span>
-        <div class="text-center">
-          <div id="cd-hours" class="text-2xl sm:text-4xl font-display font-bold text-gold glow-text tabular-nums">--</div>
-          <div class="text-[10px] uppercase tracking-widest text-white/55 mt-1">Hrs</div>
-        </div>
-        <span class="text-white/30 text-2xl">:</span>
-        <div class="text-center">
-          <div id="cd-mins" class="text-2xl sm:text-4xl font-display font-bold text-gold glow-text tabular-nums">--</div>
-          <div class="text-[10px] uppercase tracking-widest text-white/55 mt-1">Min</div>
-        </div>
-        <span class="text-white/30 text-2xl">:</span>
-        <div class="text-center">
-          <div id="cd-secs" class="text-2xl sm:text-4xl font-display font-bold text-gold glow-text tabular-nums">--</div>
-          <div class="text-[10px] uppercase tracking-widest text-white/55 mt-1">Sec</div>
-        </div>
-        <span class="hidden sm:inline text-xs text-white/50 ml-3 max-w-[8rem] text-left">until grand opening</span>
-      </div>
     </div>
 
     <a href="#why" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 text-sm animate-bounce">↓</a>
@@ -591,8 +475,8 @@
   <!-- ============ MARQUEE STRIP ============ -->
   <div class="relative z-10 border-y border-white/10 bg-midnight/60 py-4 overflow-hidden">
     <div class="marquee-track flex whitespace-nowrap gap-12 text-sm uppercase tracking-[0.25em] text-white/50 w-max">
-      <span>✦ Ice &amp; Snow Gate</span><span>✦ Penguin Snow Castle</span><span>✦ Christmas Wonderland</span><span>✦ Crystal Ice Garden</span><span>✦ Ice &amp; Snow Forest</span><span>✦ Polar Park</span><span>✦ Jellyfish Gate</span><span>✦ Ocean Exploration</span><span>✦ Coral Secret Realm</span><span>✦ Deep Sea Encounter</span>
-      <span>✦ Ice &amp; Snow Gate</span><span>✦ Penguin Snow Castle</span><span>✦ Christmas Wonderland</span><span>✦ Crystal Ice Garden</span><span>✦ Ice &amp; Snow Forest</span><span>✦ Polar Park</span><span>✦ Jellyfish Gate</span><span>✦ Ocean Exploration</span><span>✦ Coral Secret Realm</span><span>✦ Deep Sea Encounter</span>
+      <span>✦ Ice &amp; Snow Gate</span><span>✦ Penguin Snow Castle</span><span>✦ Christmas Wonderland</span><span>✦ Crystal Ice Garden</span><span>✦ Ice &amp; Snow Forest</span><span>✦ Polar Park</span><span>✦ Ocean Exploration</span><span>✦ Coral Secret Realm</span><span>✦ Deep Sea Encounter</span>
+      <span>✦ Ice &amp; Snow Gate</span><span>✦ Penguin Snow Castle</span><span>✦ Christmas Wonderland</span><span>✦ Crystal Ice Garden</span><span>✦ Ice &amp; Snow Forest</span><span>✦ Polar Park</span><span>✦ Ocean Exploration</span><span>✦ Coral Secret Realm</span><span>✦ Deep Sea Encounter</span>
     </div>
   </div>
 
@@ -604,8 +488,8 @@
         <div class="mt-1 text-[11px] sm:text-xs uppercase tracking-widest text-white/55">Nights of Glow</div>
       </div>
       <div>
-        <div class="stat-num font-display text-3xl sm:text-4xl font-bold text-gold">80K+</div>
-        <div class="mt-1 text-[11px] sm:text-xs uppercase tracking-widest text-white/55">Sqft Illuminated</div>
+        <div class="stat-num font-display text-3xl sm:text-4xl font-bold text-gold">500+</div>
+        <div class="mt-1 text-[11px] sm:text-xs uppercase tracking-widest text-white/55">Handmade Sculptures</div>
       </div>
       <div class="sm:border-r sm:border-white/10">
         <div class="stat-num font-display text-3xl sm:text-4xl font-bold text-gold">15+</div>
@@ -631,9 +515,9 @@
     <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
       <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
         <span class="font-display text-sm text-gold/70">01</span>
-        <h3 class="mt-2 font-display text-xl font-semibold text-gold-soft">An Immersive Holiday Escape</h3>
+        <h3 class="mt-2 font-display text-xl font-semibold text-gold-soft">Handmade by Our Craftsmen</h3>
         <p class="mt-3 text-white/70 text-sm leading-relaxed">
-          Guests walk straight through glowing, large-scale light environments built for wandering and photos.
+          Every light sculpture is brand new this season and built by hand by our own craftsmen. The path brings you up close, so you can see every color and detail.
         </p>
       </div>
       <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
@@ -660,15 +544,39 @@
     </div>
   </section>
 
-  <!-- PREVIEW: full-width walk-through photo -->
+  <!-- PREVIEW: full-width waterfront photo (no guests in frame) -->
   <section class="relative z-10">
     <figure class="relative">
-      <img src="images/real/walk-through-arch.webp" alt="Guests walking through a glowing whale-tail archway at Harbor Glow, West Harbor, San Pedro" class="w-full h-[55svh] sm:h-[75svh] object-cover" loading="lazy" />
+      <img src="images/real/waterfront-crystals.webp" alt="Glowing ice crystals and light sculptures beside the harbor at Harbor Glow, West Harbor, San Pedro" class="w-full h-[55svh] sm:h-[75svh] object-cover" loading="lazy" />
       <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight via-midnight/70 to-transparent px-6 pt-24 pb-10 text-center">
         <p class="font-display text-3xl sm:text-5xl font-bold glow-text">Two Worlds, One Walk.</p>
         <p class="mt-3 text-white/80 text-sm sm:text-base">Big enough to explore, easy enough for the whole family. Most guests spend 30–40 minutes, right on the LA Waterfront.</p>
       </figcaption>
     </figure>
+  </section>
+
+  <!-- ============ NEW FOR DECEMBER ============ -->
+  <section id="december" class="relative z-10 max-w-6xl 2xl:max-w-[1400px] mx-auto px-5 sm:px-8 py-24">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="uppercase tracking-[0.3em] text-xs text-electric-soft/80 mb-4">New for December</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold glow-text">More to Do This December.</h2>
+      <p class="mt-5 text-white/70 leading-relaxed" style="text-wrap:balance">Snow, an elf hunt and Santa&rsquo;s mailbox, all included with admission.</p>
+    </div>
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
+        <h3 class="font-display text-xl font-semibold text-gold-soft">Snowfall</h3>
+        <p class="mt-3 text-white/70 text-sm leading-relaxed">Snow falls over the lights a few times each night.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
+        <h3 class="font-display text-xl font-semibold text-gold-soft">Elf Hunt</h3>
+        <p class="mt-3 text-white/70 text-sm leading-relaxed">Santa&rsquo;s elves are hiding along the path. How many can your kids find?</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
+        <h3 class="font-display text-xl font-semibold text-gold-soft">Santa&rsquo;s Mailbox</h3>
+        <p class="mt-3 text-white/70 text-sm leading-relaxed">Bring a letter for Santa and drop it in his mailbox.</p>
+      </div>
+    </div>
+    <p class="mt-6 text-center text-[11px] text-white/40">Activities may vary by night.</p>
   </section>
 
   <!-- ============ EXPERIENCE TEASER ============ -->
@@ -687,7 +595,7 @@
           <figcaption class="px-5 py-4 text-sm text-white/75">Winter Dreamscape</figcaption>
         </figure>
         <figure class="card-glow rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
-          <img src="images/real/teaser-ocean.webp" alt="Giant glowing octopus and jellyfish in World Beneath the Waves at Harbor Glow" class="w-full h-56 object-cover" loading="lazy" />
+          <img src="images/real/teaser-ocean.webp" alt="Glowing octopus and jellyfish in World Beneath the Waves at Harbor Glow" class="w-full h-56 object-cover" loading="lazy" />
           <figcaption class="px-5 py-4 text-sm text-white/75">World Beneath the Waves</figcaption>
         </figure>
         <figure class="card-glow rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
@@ -729,7 +637,7 @@
             <span class="text-white/80 font-medium">Extended Hours</span>
             <span class="text-gold-soft font-semibold whitespace-nowrap">5:00 PM – 10:30 PM</span>
           </div>
-          <ul class="mt-2 grid gap-1 sm:flex sm:flex-wrap sm:gap-x-5 text-xs sm:text-sm text-white/60"><li>Thanksgiving &middot; Thu, Nov 26</li><li>Christmas Eve &middot; Thu, Dec 24</li><li>New Year&rsquo;s Eve &middot; Thu, Dec 31</li></ul>
+          <ul class="mt-2 grid gap-1 sm:flex sm:flex-wrap sm:gap-x-5 text-xs sm:text-sm text-white/60"><li>Christmas Eve &middot; Thu, Dec 24</li><li>New Year&rsquo;s Eve &middot; Thu, Dec 31</li></ul>
         </div>
         <div class="flex items-center justify-between px-6 sm:px-8 py-6">
           <span class="text-white/80 font-medium">Where</span>
@@ -816,7 +724,7 @@
             <img src="images/logo.webp" alt="Harbor Glow by Glow Works" class="logo-mark h-10 w-auto" />
             <span class="tm-mark absolute -top-1 -right-2.5 text-[10px] text-gold font-semibold">™</span>
           </div>
-          <p class="mt-4 text-white/60 text-sm max-w-xs">1332 South Harbor Blvd<br/>San Pedro, CA 90731<br/>An immersive holiday light experience on the waterfront.</p>
+          <p class="mt-4 text-white/60 text-sm max-w-xs">1332 South Harbor Blvd<br/>San Pedro, CA 90731<br/>A holiday light exhibition for families on the waterfront.</p>
           <p class="mt-3 text-white/35 text-xs">Produced by Glow Works Inc.</p>
           <p class="mt-1 text-white/35 text-xs">Content &amp; social partner: <a href="https://www.heretherestudios.com/" target="_blank" rel="noopener" class="underline hover:text-white/70">Here &amp; There Studios</a></p>
 
@@ -939,23 +847,6 @@
       }
     }
     window.addEventListener('scroll', onScroll); onScroll();
-
-    // Countdown to opening night: Nov 20, 2026, 5:00 PM Pacific
-    const target = new Date('2026-11-20T17:00:00-08:00').getTime();
-    function tick() {
-      if (Date.now() >= target) { const cd = document.getElementById('countdown'); if (cd) cd.remove(); clearInterval(cdTimer); return; }
-      let diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
-      const h = Math.floor(diff / 3600000);  diff -= h * 3600000;
-      const m = Math.floor(diff / 60000);     diff -= m * 60000;
-      const s = Math.floor(diff / 1000);
-      const pad = (n) => String(n).padStart(2, '0');
-      document.getElementById('cd-days').textContent  = d;
-      document.getElementById('cd-hours').textContent = pad(h);
-      document.getElementById('cd-mins').textContent  = pad(m);
-      document.getElementById('cd-secs').textContent  = pad(s);
-    }
-    const cdTimer = setInterval(tick, 1000); tick();
 
     // Ambient drifting light particles
     (function () {

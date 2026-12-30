@@ -224,25 +224,25 @@
 
   <!-- ============ NAV ============ -->
   <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-midnight/85 backdrop-blur-md border-b border-white/10">
-    <!-- ===== OPEN TONIGHT BANNER (Thu 12/3, 2026) — hides itself after Thu 12/3 11:59 PM PT; safe to delete after ===== -->
-    <div id="closed-banner" style="display:none" role="status">
-      <a href="https://harborglownights.ticketing.tscheckout.com/" class="closed-banner__link">
-        <span class="closed-banner__icon" aria-hidden="true">✨</span>
+    <!-- ===== WEATHER CLOSURE BANNER (Wed 12/30, 2026) — hides itself after Wed 12/30 11:59 PM PT; safe to delete after ===== -->
+    <div id="closed-banner" style="display:none" role="alert">
+      <a href="/manage-tickets" class="closed-banner__link">
+        <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
         <span class="closed-banner__text">
-          <span class="closed-banner__long"><strong>We're open tonight, Thu 12/3:</strong> 5:30–9:30 PM. The rain has cleared. Bundle up, it's chilly by the water!</span>
-          <span class="closed-banner__short"><strong>Open tonight (Thu 12/3)</strong> · 5:30–9:30 PM →</span>
+          <span class="closed-banner__long"><strong>Closed today, Wed 12/30, due to rain.</strong> Tickets for tonight are protected with a Rain Check. Check your email or pick a new night.</span>
+          <span class="closed-banner__short"><strong>Closed today (Wed 12/30)</strong> · Rain Check: pick a new night →</span>
         </span>
-        <span class="closed-banner__cta">Get Tickets →</span>
+        <span class="closed-banner__cta">Reschedule →</span>
       </a>
       <button type="button" class="closed-banner__close" aria-label="Close announcement">×</button>
     </div>
     <style>
-      #closed-banner { position: relative; background: linear-gradient(90deg,#1a0b3d 0%,#2a1060 50%,#1a0b3d 100%); border-top: 4px solid #05061a; border-bottom: 2px solid #f5c542; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      #closed-banner { position: relative; background: #d92d20; border-top: 4px solid #05061a; border-bottom: 2px solid #7a1009; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
       .closed-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 48px 12px 16px; color:#fff; text-decoration:none; font-size:16px; line-height:1.35; text-align:center; }
-      .closed-banner__text strong { font-weight:800; color:#f5c542; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
+      .closed-banner__text strong { font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
       .closed-banner__icon { font-size:20px; }
       .closed-banner__short { display:none; }
-      .closed-banner__cta { flex-shrink:0; background:#f5c542; color:#1a0b3d; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
+      .closed-banner__cta { flex-shrink:0; background:#fff; color:#d92d20; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
       .closed-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.8); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
       .closed-banner__close:hover { color:#fff; }
       @media (max-width:720px) {
@@ -253,17 +253,17 @@
     </style>
     <script>
       (function () {
-        var END = Date.parse('2026-12-04T07:59:59Z'); // Thu 12/3 11:59 PM PT
+        var END = Date.parse('2026-12-31T07:59:59Z'); // Wed 12/30 11:59 PM PT
         var b = document.getElementById('closed-banner');
         if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('openBanner1203') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('closedBanner1230') === '1') return; } catch (e) {}
         b.style.display = 'block';
         function pad() { document.body.style.paddingTop = (b.style.display === 'none') ? '' : b.offsetHeight + 'px'; }
         document.addEventListener('DOMContentLoaded', pad);
         window.addEventListener('resize', pad);
         b.querySelector('.closed-banner__close').addEventListener('click', function () {
           b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('openBanner1203', '1'); } catch (e) {}
+          try { sessionStorage.setItem('closedBanner1230', '1'); } catch (e) {}
         });
       })();
     </script>
@@ -335,7 +335,7 @@
             <span class="text-white/80 font-medium">Extended Hours</span>
             <span class="text-gold-soft font-semibold whitespace-nowrap">5:00 PM – 10:30 PM</span>
           </div>
-          <ul class="mt-2 grid gap-1 sm:flex sm:flex-wrap sm:gap-x-5 text-xs sm:text-sm text-white/60"><li>Thanksgiving &middot; Thu, Nov 26</li><li>Christmas Eve &middot; Thu, Dec 24</li><li>New Year&rsquo;s Eve &middot; Thu, Dec 31</li></ul>
+          <ul class="mt-2 grid gap-1 sm:flex sm:flex-wrap sm:gap-x-5 text-xs sm:text-sm text-white/60"><li>Christmas Eve &middot; Thu, Dec 24</li><li>New Year&rsquo;s Eve &middot; Thu, Dec 31</li></ul>
         </div>
       </div>
       <p class="mt-4 text-center text-xs text-white/50">Open every night, including Christmas Day and New Year&rsquo;s Day (both Fridays, regular Friday hours).</p>
@@ -575,6 +575,14 @@
           <span class="faq-icon text-gold text-2xl leading-none shrink-0">+</span>
         </button>
         <div class="faq-body px-6"><div class="pb-5 text-white/70 text-sm leading-relaxed space-y-3"><p>Food and drink vendors vary by night, and the lineup can change.</p><p>Outside food and drinks aren't allowed, except baby food and items needed for medical or dietary reasons. Alcohol isn't permitted.</p></div></div>
+      </div>
+
+      <div class="faq-item rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-sm" open-state="false">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5">
+          <span class="font-medium text-base sm:text-lg">What&rsquo;s new in December?</span>
+          <span class="faq-icon text-gold text-2xl leading-none shrink-0">+</span>
+        </button>
+        <div class="faq-body px-6"><div class="pb-5 text-white/70 text-sm leading-relaxed space-y-3"><p>Snowfall a few times each night, an elf hunt for kids, and Santa&rsquo;s mailbox for their letters. All are included with admission. Activities may vary by night.</p></div></div>
       </div>
 
       <div class="faq-item rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-sm" open-state="false">
@@ -847,6 +855,14 @@
     },
     {
       "@type": "Question",
+      "name": "What's new in December?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Snowfall a few times each night, an elf hunt for kids, and Santa's mailbox for their letters. All are included with admission. Activities may vary by night."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is the Dino Ride?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -986,7 +1002,7 @@
             <img src="images/logo.webp" alt="Harbor Glow by Glow Works" class="logo-mark h-10 w-auto" />
             <span class="tm-mark absolute -top-1 -right-2.5 text-[10px] text-gold font-semibold">™</span>
           </div>
-          <p class="mt-4 text-white/60 text-sm max-w-xs">1332 South Harbor Blvd<br/>San Pedro, CA 90731<br/>An immersive holiday light experience on the waterfront.</p>
+          <p class="mt-4 text-white/60 text-sm max-w-xs">1332 South Harbor Blvd<br/>San Pedro, CA 90731<br/>A holiday light exhibition for families on the waterfront.</p>
           <p class="mt-3 text-white/35 text-xs">Produced by Glow Works Inc.</p>
           <p class="mt-1 text-white/35 text-xs">Content &amp; social partner: <a href="https://www.heretherestudios.com/" target="_blank" rel="noopener" class="underline hover:text-white/70">Here &amp; There Studios</a></p>
 

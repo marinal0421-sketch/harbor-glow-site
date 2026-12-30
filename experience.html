@@ -184,7 +184,7 @@
       background:
         linear-gradient(180deg, rgba(5,6,26,0.55) 0%, rgba(5,6,26,0.75) 60%, rgba(5,6,26,0.98) 100%),
         radial-gradient(ellipse 80% 60% at 50% 20%, rgba(58,210,255,0.18), transparent 60%),
-        url('images/real/walk-through-arch.webp');
+        url('images/real/coral-jellyfish.webp');
       background-size: cover;
       background-position: center 30%;
       background-attachment: fixed;
@@ -224,25 +224,25 @@
 
   <!-- ============ NAV ============ -->
   <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-midnight/85 backdrop-blur-md border-b border-white/10">
-    <!-- ===== OPEN TONIGHT BANNER (Thu 12/3, 2026) — hides itself after Thu 12/3 11:59 PM PT; safe to delete after ===== -->
-    <div id="closed-banner" style="display:none" role="status">
-      <a href="https://harborglownights.ticketing.tscheckout.com/" class="closed-banner__link">
-        <span class="closed-banner__icon" aria-hidden="true">✨</span>
+    <!-- ===== WEATHER CLOSURE BANNER (Wed 12/30, 2026) — hides itself after Wed 12/30 11:59 PM PT; safe to delete after ===== -->
+    <div id="closed-banner" style="display:none" role="alert">
+      <a href="/manage-tickets" class="closed-banner__link">
+        <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
         <span class="closed-banner__text">
-          <span class="closed-banner__long"><strong>We're open tonight, Thu 12/3:</strong> 5:30–9:30 PM. The rain has cleared. Bundle up, it's chilly by the water!</span>
-          <span class="closed-banner__short"><strong>Open tonight (Thu 12/3)</strong> · 5:30–9:30 PM →</span>
+          <span class="closed-banner__long"><strong>Closed today, Wed 12/30, due to rain.</strong> Tickets for tonight are protected with a Rain Check. Check your email or pick a new night.</span>
+          <span class="closed-banner__short"><strong>Closed today (Wed 12/30)</strong> · Rain Check: pick a new night →</span>
         </span>
-        <span class="closed-banner__cta">Get Tickets →</span>
+        <span class="closed-banner__cta">Reschedule →</span>
       </a>
       <button type="button" class="closed-banner__close" aria-label="Close announcement">×</button>
     </div>
     <style>
-      #closed-banner { position: relative; background: linear-gradient(90deg,#1a0b3d 0%,#2a1060 50%,#1a0b3d 100%); border-top: 4px solid #05061a; border-bottom: 2px solid #f5c542; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      #closed-banner { position: relative; background: #d92d20; border-top: 4px solid #05061a; border-bottom: 2px solid #7a1009; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
       .closed-banner__link { display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 48px 12px 16px; color:#fff; text-decoration:none; font-size:16px; line-height:1.35; text-align:center; }
-      .closed-banner__text strong { font-weight:800; color:#f5c542; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
+      .closed-banner__text strong { font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-right:4px; }
       .closed-banner__icon { font-size:20px; }
       .closed-banner__short { display:none; }
-      .closed-banner__cta { flex-shrink:0; background:#f5c542; color:#1a0b3d; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
+      .closed-banner__cta { flex-shrink:0; background:#fff; color:#d92d20; font-weight:700; font-size:14px; padding:5px 14px; border-radius:999px; white-space:nowrap; }
       .closed-banner__close { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,.8); font-size:22px; line-height:1; cursor:pointer; padding:4px 8px; }
       .closed-banner__close:hover { color:#fff; }
       @media (max-width:720px) {
@@ -253,17 +253,17 @@
     </style>
     <script>
       (function () {
-        var END = Date.parse('2026-12-04T07:59:59Z'); // Thu 12/3 11:59 PM PT
+        var END = Date.parse('2026-12-31T07:59:59Z'); // Wed 12/30 11:59 PM PT
         var b = document.getElementById('closed-banner');
         if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('openBanner1203') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('closedBanner1230') === '1') return; } catch (e) {}
         b.style.display = 'block';
         function pad() { document.body.style.paddingTop = (b.style.display === 'none') ? '' : b.offsetHeight + 'px'; }
         document.addEventListener('DOMContentLoaded', pad);
         window.addEventListener('resize', pad);
         b.querySelector('.closed-banner__close').addEventListener('click', function () {
           b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('openBanner1203', '1'); } catch (e) {}
+          try { sessionStorage.setItem('closedBanner1230', '1'); } catch (e) {}
         });
       })();
     </script>
@@ -305,9 +305,10 @@
       <h1 class="font-display text-4xl sm:text-6xl font-bold glow-text">Winter Dreamscape to World Beneath the Waves.</h1>
       <p class="mt-6 text-white/80 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
         A self-guided walk through two illuminated worlds along the water's edge. The path opens at a
-        glowing ice-crystal gate, moves through a snow castle and crystal forest, then turns into an
-        ocean of glowing jellyfish, coral, and a giant whale — more than 15 scenes in all, across
-        roughly 80,000–90,000 square feet of light.
+        glowing ice-crystal gate, moves through a snow castle and frosted crystal trees, then turns into an
+        ocean of glowing jellyfish, coral, and a winged whale — more than 15 scenes in all, made of
+        500+ light sculptures, brand new this season and each built by hand by our own craftsmen.
+        The path brings you up close, so you can take in every detail.
       </p>
       
     </div>
@@ -321,7 +322,7 @@
       <p class="mt-3 text-gold-soft/70 text-sm italic">An Immersive Journey Through Crystal and Light</p>
       <p class="mt-4 text-white/70 text-sm leading-relaxed">
         Winter Dreamscape is the larger of the two worlds — crystal gateways, glowing
-        forests, reflective surfaces and large photo moments, from the ice gate at the entrance to a
+        trees, reflective surfaces and photo moments at every turn, from the ice gate at the entrance to a
         centerpiece we&rsquo;ll let you discover. A few favorites are pictured below; the rest we&rsquo;re saving for your visit.
       </p>
     </div>
@@ -338,7 +339,7 @@
         <img src="images/real/hero-christmas-wonderland.webp" alt="Snowman family, gifts and Santa in Christmas Wonderland at Harbor Glow" class="w-full h-48 sm:h-56 object-cover" loading="lazy" />
         <div class="p-5">
           <h3 class="font-display text-lg font-semibold text-gold-soft">Christmas Wonderland</h3>
-          <p class="mt-2 text-white/65 text-xs leading-relaxed">Santa, a gingerbread friend, and a glowing snowman family — the largest single piece in the whole walk.</p>
+          <p class="mt-2 text-white/65 text-xs leading-relaxed">Santa, a gingerbread friend, and a glowing snowman family — a favorite with kids.</p>
         </div>
       </article>
       <article class="card-glow rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
@@ -349,10 +350,10 @@
         </div>
       </article>
       <article class="card-glow rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
-        <img src="images/real/crystal-ice-garden.webp" alt="Polar bear family beside a giant glowing ice-crystal snowflake on the LA Waterfront" class="w-full h-48 sm:h-56 object-cover" loading="lazy" />
+        <img src="images/real/crystal-ice-garden.webp" alt="Polar bear family beside a glowing ice-crystal snowflake on the LA Waterfront" class="w-full h-48 sm:h-56 object-cover" loading="lazy" />
         <div class="p-5">
           <h3 class="font-display text-lg font-semibold text-gold-soft">Crystal Ice Garden</h3>
-          <p class="mt-2 text-white/65 text-xs leading-relaxed">A polar bear family gathers beside a towering ice-crystal snowflake.</p>
+          <p class="mt-2 text-white/65 text-xs leading-relaxed">A polar bear family gathers beside a glowing ice-crystal snowflake.</p>
         </div>
       </article>
       
@@ -367,18 +368,18 @@
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-electric-soft">World Beneath the Waves</h2>
         <p class="mt-3 text-electric-soft/70 text-sm italic">A Glowing Ocean Journey</p>
         <p class="mt-4 text-white/70 text-sm leading-relaxed">
-          World Beneath the Waves brings illuminated whales, jellyfish, coral and interactive
+          World Beneath the Waves brings illuminated whales, jellyfish and coral
           details that connect naturally to the waterfront, from glowing jellyfish at the turn in the path
-          to the giant winged whale at Deep Sea Encounter. A few more ocean surprises are waiting along the path.
+          to the winged whale at Deep Sea Encounter. A few more ocean surprises are waiting along the path.
         </p>
       </div>
 
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         <article class="card-glow rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
-          <img src="images/real/teaser-ocean.webp" alt="Giant glowing octopus, crab and jellyfish in Ocean Exploration" class="w-full h-52 sm:h-60 object-cover" loading="lazy" />
+          <img src="images/real/teaser-ocean.webp" alt="Glowing octopus, crab and jellyfish in Ocean Exploration" class="w-full h-52 sm:h-60 object-cover" loading="lazy" />
           <div class="p-5">
             <h3 class="font-display text-lg font-semibold text-electric-soft">Ocean Exploration</h3>
-            <p class="mt-2 text-white/65 text-xs leading-relaxed">The harbor's largest reef comes to life — a darting school of tropical fish, octopus, and crab.</p>
+            <p class="mt-2 text-white/65 text-xs leading-relaxed">A glowing reef comes to life — a darting school of tropical fish, octopus, and crab.</p>
           </div>
         </article>
         <article class="card-glow rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
@@ -392,7 +393,7 @@
           <img src="images/real/deep-sea-whale.webp" alt="Winged whale light sculpture at dusk on the LA Waterfront" class="w-full h-52 sm:h-60 object-cover" loading="lazy" />
           <div class="p-5">
             <h3 class="font-display text-lg font-semibold text-electric-soft">Deep Sea Encounter</h3>
-            <p class="mt-2 text-white/65 text-xs leading-relaxed">A mermaid on a shell beside a giant winged-whale centerpiece.</p>
+            <p class="mt-2 text-white/65 text-xs leading-relaxed">A mermaid on a shell beside a winged-whale centerpiece.</p>
           </div>
         </article>
       </div>
@@ -430,7 +431,7 @@
             <img src="images/logo.webp" alt="Harbor Glow by Glow Works" class="logo-mark h-10 w-auto" />
             <span class="tm-mark absolute -top-1 -right-2.5 text-[10px] text-gold font-semibold">™</span>
           </div>
-          <p class="mt-4 text-white/60 text-sm max-w-xs">1332 South Harbor Blvd<br/>San Pedro, CA 90731<br/>An immersive holiday light experience on the waterfront.</p>
+          <p class="mt-4 text-white/60 text-sm max-w-xs">1332 South Harbor Blvd<br/>San Pedro, CA 90731<br/>A holiday light exhibition for families on the waterfront.</p>
           <p class="mt-3 text-white/35 text-xs">Produced by Glow Works Inc.</p>
           <p class="mt-1 text-white/35 text-xs">Content &amp; social partner: <a href="https://www.heretherestudios.com/" target="_blank" rel="noopener" class="underline hover:text-white/70">Here &amp; There Studios</a></p>
 
