@@ -335,13 +335,13 @@
         if (h) t.style.paddingTop = (parseFloat(getComputedStyle(t).paddingTop) + h) + 'px';
       };
     </script>
-    <!-- ===== WEATHER CLOSURE BANNER (Thu 12/31, 2026) — hides itself after Thu 12/31 11:59 PM PT; safe to delete after ===== -->
+    <!-- ===== WEATHER CLOSURE BANNER (Fri 1/1, 2027) — hides itself after Fri 1/1 11:59 PM PT; safe to delete after ===== -->
     <div id="closed-banner" style="display:none" role="alert">
       <a href="/manage-tickets" class="closed-banner__link">
         <span class="closed-banner__icon" aria-hidden="true">⚠️</span>
         <span class="closed-banner__text">
-          <span class="closed-banner__long"><strong>Closed today, Thu 12/31, due to rain.</strong> Tickets for tonight are protected with a Rain Check. Check your email for details.</span>
-          <span class="closed-banner__short"><strong>Closed today (Thu 12/31)</strong> · Your tickets are protected with a Rain Check →</span>
+          <span class="closed-banner__long"><strong>Closed today, Fri 1/1, due to rain.</strong> Happy New Year! Tickets for tonight are protected with a Rain Check. Check your email for details.</span>
+          <span class="closed-banner__short"><strong>Closed today (Fri 1/1)</strong> · Your tickets are protected with a Rain Check →</span>
         </span>
         <span class="closed-banner__cta">Reschedule →</span>
       </a>
@@ -364,17 +364,17 @@
     </style>
     <script>
       (function () {
-        var END = Date.parse('2027-01-01T07:59:59Z'); // Thu 12/31 11:59 PM PT
+        var END = Date.parse('2027-01-02T07:59:59Z'); // Fri 1/1 11:59 PM PT
         var b = document.getElementById('closed-banner');
         if (!b || Date.now() > END) return;
-        try { if (sessionStorage.getItem('closedBanner1231') === '1') return; } catch (e) {}
+        try { if (sessionStorage.getItem('closedBanner0101') === '1') return; } catch (e) {}
         b.style.display = 'block';
         function pad() { window.hgBannerPad && window.hgBannerPad(); }
         document.addEventListener('DOMContentLoaded', pad);
         window.addEventListener('resize', pad);
         b.querySelector('.closed-banner__close').addEventListener('click', function () {
           b.style.display = 'none'; pad();
-          try { sessionStorage.setItem('closedBanner1231', '1'); } catch (e) {}
+          try { sessionStorage.setItem('closedBanner0101', '1'); } catch (e) {}
         });
       })();
     </script>
